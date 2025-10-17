@@ -3,7 +3,7 @@ import requests
 
 app = Flask(__name__)
 
-@app.route("/senior/visao", methods=["GET"])
+@app.route("/senior/visao", methods=["GET", "POST"])  # ← aceita GET e POST
 def visao_dinamica():
     url = "https://platform.senior.com.br/t/senior.com.br/bridge/1.0/rest/platform/dynamicviews/executeDynamicView"
     token = "0kZ5Z5HHVpaOL9Qw5mdjekK1F5vG9rQI"

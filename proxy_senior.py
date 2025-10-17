@@ -1,10 +1,10 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify
 import requests
 
 app = Flask(__name__)
 
-@app.route('/senior/visao', methods=['GET'])
-def obter_dados_visao():
+@app.route("/senior/visao", methods=["GET"])
+def visao_dinamica():
     url = "https://platform.senior.com.br/t/senior.com.br/bridge/1.0/rest/platform/dynamicviews/executeDynamicView"
     token = "0kZ5Z5HHVpaOL9Qw5mdjekK1F5vG9rQI"
 
@@ -19,16 +19,16 @@ def obter_dados_visao():
     }
 
     headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {token}"
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json"
     }
 
-    response = requests.post(url, json=payload, headers=headers)
+    try:
+        response = requests.post(url, json=payload, headers=headers)
+        response.raise_for_status()
+        return jsonify(response.json())
+    except requests.exceptions.RequestException as e:
+        return jsonify({"erro": str(e)}), 500
 
-    if response.status_code == 200:
-        return jsonify(response.json()["records"])
-    else:
-        return jsonify({"erro": response.text}), response.status_code
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=10000)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
